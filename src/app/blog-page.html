@@ -1,0 +1,35 @@
+@if (!isArticle()) {
+  <section class="wrap blog-page">
+    <div class="section-kicker">ENGINEERING NOTES / BLOG</div>
+    <h1>Ideas, patterns &<br><em>lessons from practice.</em></h1>
+    <p class="blog-intro">Practical writing on building, operating and evolving enterprise software. Clear explanations, architecture trade-offs and implementation details.</p>
+    <div class="article-grid blog-grid">
+      @for (article of posts; track article.slug) {
+        <a class="article-card" [routerLink]="['/blog', article.slug]">
+          <span>{{ article.category }} · {{ article.date }}</span>
+          <h3>{{ article.title }}</h3>
+          <p>{{ article.description }}</p>
+          <b>Read article ↗</b>
+        </a>
+      }
+    </div>
+  </section>
+} @else if (post(); as selectedPost) {
+  <article class="wrap article-page">
+    <a class="back-link" routerLink="/blog">← All articles</a>
+    <div class="section-kicker">{{ selectedPost.category }} / {{ selectedPost.date }}</div>
+    <h1>{{ selectedPost.title }}</h1>
+    <p class="article-deck">{{ selectedPost.description }}</p>
+    <div class="prose" [innerHTML]="selectedPost.body"></div>
+    <div class="article-end">
+      <a class="text-link" href="https://www.linkedin.com/in/rohitkumarrawal/" target="_blank" rel="noreferrer">Discuss this topic on LinkedIn ↗</a>
+    </div>
+  </article>
+} @else {
+  <section class="wrap blog-page">
+    <div class="section-kicker">ENGINEERING NOTES / BLOG</div>
+    <h1>Article <em>not found.</em></h1>
+    <p class="blog-intro">This article may have moved. Browse the latest engineering notes instead.</p>
+    <a class="text-link" routerLink="/blog">Browse all articles <span>→</span></a>
+  </section>
+}

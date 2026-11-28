@@ -1,0 +1,41 @@
+<header class="site-header">
+  <a class="brand" routerLink="/" aria-label="Rohit Rawal home" (click)="closeMenu()">
+    <span class="brand-mark">RR</span><span>Rohit Rawal</span>
+  </a>
+  <nav aria-label="Main navigation" [class.nav-open]="menuOpen()">
+    <a routerLink="/" fragment="about" (click)="closeMenu()">About</a>
+    <a routerLink="/" fragment="expertise" (click)="closeMenu()">Expertise</a>
+    <a routerLink="/" fragment="projects" (click)="closeMenu()">Projects</a>
+    <a routerLink="/blog" (click)="closeMenu()">Writing</a>
+    <a routerLink="/" fragment="experience" (click)="closeMenu()">Experience</a>
+  </nav>
+  <a class="header-cta" href="https://www.linkedin.com/in/rohitkumarrawal/" target="_blank" rel="noreferrer">
+    Let's connect <span>↗</span>
+  </a>
+  <button
+    class="menu-toggle"
+    type="button"
+    [attr.aria-expanded]="menuOpen()"
+    aria-label="Toggle navigation"
+    (click)="toggleMenu()"
+  >☰</button>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <div>
+    <a class="brand" routerLink="/" aria-label="Rohit Rawal home">
+      <span class="brand-mark">RR</span><span>Rohit Rawal</span>
+    </a>
+    <p>Engineering scalable software. Building reliable cloud platforms.</p>
+  </div>
+  <div class="footer-links">
+    <a href="https://github.com/rohitrawal-git" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/rohitkumarrawal/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    <a routerLink="/blog">Technical blog ↗</a>
+  </div>
+  <small>© {{ currentYear }} Rohit Rawal. Built with care.</small>
+</footer>
