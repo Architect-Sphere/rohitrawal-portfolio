@@ -43,10 +43,10 @@ jobs:
 
       - name: Prepare GitHub Pages files
         run: |
-          DEPLOY_DIR="dist/rohitrawal-portfolio-angular/browser"
+          DEPLOY_DIR="dist/rohit-rawal-portfolio-angular/browser"
 
           if [ ! -f "$DEPLOY_DIR/index.html" ]; then
-            DEPLOY_DIR="dist/rohitrawal-portfolio-angular"
+            DEPLOY_DIR="dist/rohit-rawal-portfolio-angular"
           fi
 
           if [ ! -f "$DEPLOY_DIR/index.html" ]; then
