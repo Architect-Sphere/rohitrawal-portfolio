@@ -36,7 +36,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Build Angular 21 application
         run: npx ng build --configuration production --base-href /rohitrawal-portfolio/
