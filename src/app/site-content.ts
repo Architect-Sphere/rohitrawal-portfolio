@@ -37,11 +37,11 @@ export const projects = [
     tag: 'REFERENCE IMPLEMENTATION',
     title: 'Healthcare Claims Platform',
     description: 'A reference architecture for secure claims workflows, auditability and asynchronous processing.',
-    githubRepository: [
-      'https://github.com/Architect-Sphere/healthcare-claims-ui',
-      'https://github.com/Architect-Sphere/healthcare-claims-api'
-    ],
-    stack: ['.NET 10', 'Angular', 'SQL Server', 'Kafka', 'Redis']
+    stack: ['.NET 10', 'Angular', 'SQL Server', 'Kafka', 'Redis'],
+    repositories: [
+      { label: 'Frontend Repository', url: 'https://github.com/Architect-Sphere/healthcare-claims-ui' },
+      { label: 'API Repository', url: 'https://github.com/Architect-Sphere/healthcare-claims-api' }
+    ]
   },
   {
     number: '02',
